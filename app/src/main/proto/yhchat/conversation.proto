@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package yhchat;
+
+option java_package = "com.example.yhlive.proto";
+option java_multiple_files = true;
+
+import "yhchat/common.proto";
+
+message ConversationListResponse {
+  Status status = 1;
+  repeated Data data = 2;
+  uint64 total = 3;
+  string request_id = 4;
+
+  message Data {
+    string chat_id = 1;
+    uint64 chat_type = 2;
+    string name = 3;
+    string chat_content = 4;
+    uint64 timestamp_ms = 5;
+    uint64 unread_message = 6;
+    uint64 at = 7;
+    uint64 avatar_id = 8;
+    string avatar_url = 9;
+    uint64 do_not_disturb = 11;
+    uint64 timestamp = 12;
+    AtData at_data = 14;
+    uint64 certification_level = 16;
+
+    message AtData {
+      uint64 unknown = 1;
+      string mentioned_id = 2;
+      string mentioned_name = 3;
+      string mentioned_in = 4;
+      string mentioner_id = 6;
+      string mentioner_name = 7;
+      uint64 msg_seq = 8;
+    }
+  }
+}
